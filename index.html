@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+<title>2026 Personal Development Coaching Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c0c0f;--card:#141419;--card-h:#1a1a22;
+  --acc:#c8a96e;--acc2:#e8d5a3;--accG:rgba(200,169,110,.18);
+  --txt:#e8e4df;--txtD:#8a8580;--txtM:#b5b0a8;
+  --bdr:rgba(200,169,110,.12);--r:14px;--shd:0 4px 24px rgba(0,0,0,.35);
+  --blue:#6e8fc8;--pink:#c86e8f;--green:#8fc86e;--orange:#c8956e;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;margin:0;padding:1%;font-size:14px;line-height:1.6;overflow-x:hidden;padding-bottom:72px}
+
+/* ORBS */
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.15;pointer-events:none;z-index:0}
+.orb-1{width:260px;height:260px;background:var(--acc);top:-80px;right:-60px}
+.orb-2{width:200px;height:200px;background:var(--blue);bottom:15%;left:-70px}
+.orb-3{width:140px;height:140px;background:var(--pink);bottom:5%;right:10%}
+
+/* WRAPPER */
+.wrapper{position:relative;z-index:1;max-width:520px;margin:0 auto}
+
+/* ── BOTTOM NAV ── */
+.bnav{
+  position:fixed;bottom:0;left:0;right:0;z-index:999;
+  background:rgba(12,12,15,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-top:1px solid var(--bdr);
+  display:flex;justify-content:space-around;align-items:center;
+  height:64px;padding:0 2%;
+}
+.bnav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:none;color:var(--txtD);cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.6px;
+  padding:6px 4px;border-radius:10px;transition:color .2s;
+  flex:1;
+}
+.bnav-btn.active{color:var(--acc)}
+.bnav-btn .nb-icon{font-size:18px;transition:transform .2s}
+.bnav-btn:active .nb-icon{transform:scale(.88)}
+
+/* ── PAGES ── */
+.page{display:none;animation:pgIn .35s ease}
+.page.active{display:block}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HEADER ── */
+.header{text-align:center;padding:24px 0 14px}
+.year-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--acc);background:var(--accG);border:1px solid var(--bdr);border-radius:20px;padding:4px 14px;margin-bottom:8px}
+.header h1{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--txt);letter-spacing:.3px;line-height:1.4}
+.header h1 em{font-style:italic;color:var(--acc)}
+.header .sub{font-size:11px;color:var(--txtD);margin-top:5px;letter-spacing:.5px}
+
+/* ── SECTION TITLE ── */
+.stitle{font-size:10px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:var(--acc);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.stitle::after{content:'';flex:1;height:1px;background:var(--bdr)}
+
+/* ── PROGRESS RING ── */
+.prog-wrap{display:flex;justify-content:center;align-items:center;gap:16px;margin:14px 0}
+.ring-svg{width:68px;height:68px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--bdr);stroke-width:6}
+.ring-fill{fill:none;stroke:var(--acc);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring-label .rl-t{font-size:10px;color:var(--txtD);text-transform:uppercase;letter-spacing:1.2px}
+.ring-label .rl-v{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--acc)}
+.ring-label .rl-s{font-size:10px;color:var(--txtD)}
+
+/* ── PILLAR SCROLL ── */
+.pscroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pscroll::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 calc(50% - 5px);background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:15px 13px;position:relative;overflow:hidden;transition:border-color .25s}
+.pcard:hover{border-color:var(--acc)}
+.pcard .pg{position:absolute;width:70px;height:70px;border-radius:50%;filter:blur(30px);opacity:.25;top:-18px;right:-18px;pointer-events:none}
+.pcard .pi{font-size:20px;display:block;margin-bottom:7px}
+.pcard .pn{font-family:'Playfair Display',serif;font-size:13px;font-weight:600;margin-bottom:3px}
+.pcard .pd{font-size:10.5px;color:var(--txtD);line-height:1.45}
+
+/* ── ACCORDION BLOCKS ── */
+.acc-block{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);margin-bottom:9px;overflow:hidden;transition:border-color .25s}
+.acc-block:hover{border-color:var(--acc)}
+.acc-head{display:flex;align-items:center;gap:11px;padding:13px 14px;cursor:pointer;user-select:none}
+.acc-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#9a7d42);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:12px;font-weight:700;color:#0c0c0f;flex-shrink:0}
+.acc-tw{flex:1;min-width:0}
+.acc-title{font-size:13px;font-weight:600;color:var(--txt)}
+.acc-tag{font-size:9.5px;color:var(--txtD)}
+.acc-chev{font-size:13px;color:var(--txtD);transition:transform .3s;flex-shrink:0}
+.acc-block.open .acc-chev{transform:rotate(180deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s;padding:0 14px}
+.acc-block.open .acc-body{max-height:700px;padding:0 14px 15px}
+.acc-body p{font-size:12px;color:var(--txtM);margin-bottom:7px;line-height:1.6}
+.acc-body strong{color:var(--acc)}
+
+/* tip box */
+.tipbox{background:var(--accG);border:1px solid var(--bdr);border-radius:8px;padding:10px 11px;margin-top:8px}
+.tipbox .tl{font-size:9px;font-weight:600;letter-spacing:1.4px;color:var(--acc);text-transform:uppercase}
+.tipbox p{margin-bottom:0;font-size:11.5px}
+
+/* ── ICON ACCORDION (guides/tutorials) ── */
+.icon-acc .acc-head{gap:12px}
+.icon-acc .ia-icon{font-size:22px;flex-shrink:0}
+
+/* ── CARD WRAP ── */
+.cwrap{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:15px;margin-bottom:10px}
+
+/* ── THEME CARDS ── */
+.tcard{display:flex;align-items:flex-start;gap:11px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:13px 14px;margin-bottom:8px;transition:border-color .25s,background .25s}
+.tcard:hover{border-color:var(--acc);background:var(--card-h)}
+.tcard .ti{font-size:20px;flex-shrink:0;margin-top:1px}
+.tc-title{font-family:'Playfair Display',serif;font-size:13px;font-weight:600;margin-bottom:3px}
+.tc-desc{font-size:11px;color:var(--txtD);line-height:1.5}
+.tags{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:9px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--acc);background:var(--accG);border:1px solid var(--bdr);border-radius:12px;padding:3px 9px}
+
+/* ── TABLE ── */
+.atable{width:100%;border-collapse:collapse}
+.atable th{font-size:9px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;color:var(--acc);text-align:left;padding:6px 8px;border-bottom:1px solid var(--bdr)}
+.atable td{font-size:11px;color:var(--txtM);padding:7px 8px;border-bottom:1px solid rgba(200,169,110,.06);vertical-align:top}
+.atable tr:last-child td{border-bottom:none}
+.atable .aw{color:var(--acc);font-weight:600;font-size:10.5px;white-space:nowrap}
+
+/* ── CHECKLIST ── */
+.clist{list-style:none}
+.clist li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid rgba(200,169,110,.07);cursor:pointer}
+.clist li:last-child{border-bottom:none}
+.cbox{width:20px;height:20px;border-radius:6px;border:2px solid var(--bdr);background:var(--card);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,border-color .2s}
+.clist li.done .cbox{background:var(--acc);border-color:var(--acc)}
+.cbox .ck{font-size:11px;color:#0c0c0f;opacity:0;transition:opacity .2s}
+.clist li.done .ck{opacity:1}
+.ctxt{font-size:12px;color:var(--txtM);line-height:1.45}
+.clist li.done .ctxt{color:var(--txtD);text-decoration:line-through}
+
+/* ── QUOTE ── */
+.qblock{background:linear-gradient(135deg,rgba(200,169,110,.08),rgba(110,143,200,.06));border:1px solid var(--bdr);border-radius:var(--r);padding:18px 16px;margin:18px 0;text-align:center}
+.qblock .qm{font-size:34px;color:var(--acc);opacity:.4;line-height:1;font-family:'Playfair Display',serif}
+.qblock p{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:var(--txt);line-height:1.55;margin:5px 0}
+.qblock .qa{font-size:10px;color:var(--txtD);letter-spacing:1px;text-transform:uppercase}
+
+/* ── TIPS GRID ── */
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tip-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:14px 12px;cursor:pointer;transition:border-color .25s,background .25s}
+.tip-card:hover{border-color:var(--acc);background:var(--card-h)}
+.tip-card .tp-icon{font-size:22px;margin-bottom:6px;display:block}
+.tip-card .tp-name{font-family:'Playfair Display',serif;font-size:12px;font-weight:600;margin-bottom:4px}
+.tip-card .tp-desc{font-size:10px;color:var(--txtD);line-height:1.45}
+/* tip expanded */
+.tip-card.open .tp-desc{display:none}
+.tip-expand{max-height:0;overflow:hidden;transition:max-height .4s ease;font-size:11px;color:var(--txtM);line-height:1.55}
+.tip-card.open .tip-expand{max-height:300px}
+.tip-expand p{margin-top:5px}
+
+/* ── QUIZ ── */
+.quiz-wrap{}
+.quiz-q{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:16px;margin-bottom:10px}
+.quiz-q .qq-num{font-size:9px;font-weight:600;letter-spacing:1.5px;color:var(--acc);text-transform:uppercase;margin-bottom:6px}
+.quiz-q .qq-txt{font-size:13px;color:var(--txt);font-weight:500;margin-bottom:10px}
+.quiz-opts{display:flex;flex-direction:column;gap:7px}
+.quiz-opt{
+  background:var(--card);border:1px solid var(--bdr);border-radius:9px;
+  padding:10px 13px;cursor:pointer;font-size:12px;color:var(--txtM);
+  transition:border-color .2s,background .2s,color .2s;user-select:none;
+}
+.quiz-opt:hover{border-color:var(--acc);color:var(--txt)}
+.quiz-opt.sel{border-color:var(--acc);background:var(--accG);color:var(--txt)}
+.quiz-btn{
+  width:100%;margin-top:8px;padding:13px;border:none;border-radius:10px;
+  background:linear-gradient(135deg,var(--acc),#9a7d42);color:#0c0c0f;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;
+  transition:opacity .2s;letter-spacing:.5px;
+}
+.quiz-btn:hover{opacity:.88}
+.quiz-result{background:var(--card);border:1px solid var(--acc);border-radius:var(--r);padding:20px 16px;text-align:center;margin-top:10px;display:none}
+.quiz-result.show{display:block}
+.qr-icon{font-size:38px;margin-bottom:8px;display:block}
+.qr-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--acc);margin-bottom:6px}
+.qr-desc{font-size:12px;color:var(--txtM);line-height:1.55}
+.qr-areas{margin-top:14px;text-align:left}
+.qr-area{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(200,169,110,.07)}
+.qr-area:last-child{border-bottom:none}
+.qr-a-name{font-size:12px;color:var(--txt);flex:1}
+.qr-bar-wrap{width:90px;height:6px;background:var(--card);border-radius:3px;overflow:hidden}
+.qr-bar{height:100%;border-radius:3px;background:var(--acc);transition:width .5s ease}
+.qr-score{font-size:11px;color:var(--acc);font-weight:600;width:26px;text-align:right}
+
+/* ── HABIT TRACKER ── */
+.ht-wrap{}
+.ht-add-row{display:flex;gap:8px;margin-bottom:14px}
+.ht-input{
+  flex:1;background:var(--card);border:1px solid var(--bdr);border-radius:9px;
+  padding:10px 13px;color:var(--txt);font-family:'DM Sans',sans-serif;font-size:13px;
+  outline:none;
+}
+.ht-input::placeholder{color:var(--txtD)}
+.ht-input:focus{border-color:var(--acc)}
+.ht-add-btn{
+  padding:10px 16px;border:none;border-radius:9px;
+  background:linear-gradient(135deg,var(--acc),#9a7d42);color:#0c0c0f;
+  font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;
+}
+.ht-habit{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:12px 13px;margin-bottom:8px}
+.ht-h-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ht-h-name{font-size:13px;font-weight:600;color:var(--txt)}
+.ht-h-del{font-size:16px;color:var(--txtD);cursor:pointer;padding:2px 6px;border:none;background:none;border-radius:6px;transition:color .2s}
+.ht-h-del:hover{color:var(--pink)}
+.ht-days{display:flex;gap:5px;flex-wrap:wrap}
+.ht-day{
+  width:34px;height:34px;border-radius:8px;border:1px solid var(--bdr);
+  background:var(--card);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .2s,border-color .2s;
+  font-size:10px;color:var(--txtD);font-weight:600;
+}
+.ht-day.done{background:var(--acc);border-color:var(--acc);color:#0c0c0f}
+.ht-day:hover{border-color:var(--acc)}
+.ht-streak{font-size:10px;color:var(--txtD);margin-top:7px}
+.ht-streak span{color:var(--acc);font-weight:600}
+
+/* ── MOOD LOG ── */
+.ml-wrap{}
+.ml-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.ml-label{font-size:11px;color:var(--txtD);text-transform:uppercase;letter-spacing:1px}
+.ml-day-sel{display:flex;gap:6px}
+.ml-ds{
+  width:32px;height:32px;border-radius:8px;border:1px solid var(--bdr);
+  background:var(--card);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:10px;color:var(--txtD);font-weight:600;transition:all .2s
+}
+.ml-ds.active{border-color:var(--acc);background:var(--accG);color:var(--acc)}
+.mood-picker{display:flex;justify-content:space-between;gap:6px;margin-bottom:14px}
+.mood-btn{
+  flex:1;padding:12px 4px;border:1px solid var(--bdr);border-radius:10px;
+  background:var(--card);cursor:pointer;text-align:center;transition:all .2s;
+}
+.mood-btn:hover{border-color:var(--acc)}
+.mood-btn.sel{border-color:var(--acc);background:var(--accG)}
+.mood-btn .mb-e{font-size:22px;display:block;margin-bottom:4px}
+.mood-btn .mb-l{font-size:9px;color:var(--txtD);font-weight:600}
+.mood-btn.sel .mb-l{color:var(--acc)}
+.ml-note-input{
+  width:100%;background:var(--card);border:1px solid var(--bdr);border-radius:9px;
+  padding:10px 13px;color:var(--txt);font-family:'DM Sans',sans-serif;font-size:12px;
+  resize:none;outline:none;min-height:60px;
+}
+.ml-note-input::placeholder{color:var(--txtD)}
+.ml-note-input:focus{border-color:var(--acc)}
+.ml-log-btn{
+  width:100%;margin-top:10px;padding:11px;border:none;border-radius:9px;
+  background:linear-gradient(135deg,var(--acc),#9a7d42);color:#0c0c0f;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;
+}
+.ml-entries{margin-top:18px}
+.ml-entry{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(200,169,110,.07)}
+.ml-entry:last-child{border-bottom:none}
+.ml-e-emoji{font-size:20px}
+.ml-e-info{flex:1;min-width:0}
+.ml-e-day{font-size:11px;color:var(--acc);font-weight:600}
+.ml-e-note{font-size:11px;color:var(--txtD);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── PAGE TITLE ── */
+.pg-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--txt);padding:22px 0 6px;text-align:center}
+.pg-sub{font-size:11px;color:var(--txtD);text-align:center;margin-bottom:6px}
+
+/* ── FOOTER ── */
+.footer{text-align:center;padding:24px 0 10px;font-size:10px;color:var(--txtD);letter-spacing:.8px}
+.footer .fl{width:38px;height:1px;background:var(--bdr);margin:0 auto 8px}
+
+/* anim */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.anim{opacity:0;animation:fadeUp .45s ease forwards}
+.ad1{animation-delay:.06s}.ad2{animation-delay:.12s}.ad3{animation-delay:.18s}.ad4{animation-delay:.24s}.ad5{animation-delay:.3s}
+
+@media(max-width:380px){body{font-size:13px}.pcard{flex:0 0 calc(55% - 5px)}.tips-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- PAGE: HOME                                   -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page active" id="pg-home">
+<div class="wrapper">
+
+  <header class="header anim">
+    <div class="year-tag">✦ 2026 Edition</div>
+    <h1>Personal Development<br/><em>Coaching Guide</em></h1>
+    <p class="sub">Your complete blueprint for intentional growth</p>
+  </header>
+
+  <!-- progress ring -->
+  <div class="prog-wrap anim ad1">
+    <svg class="ring-svg" viewBox="0 0 68 68">
+      <circle class="ring-bg" cx="34" cy="34" r="26"/>
+      <circle class="ring-fill" id="ringFill" cx="34" cy="34" r="26" stroke-dasharray="163.4" stroke-dashoffset="163.4"/>
+    </svg>
+    <div class="ring-label">
+      <div class="rl-t">Journey Progress</div>
+      <div class="rl-v" id="ringPct">0%</div>
+      <div class="rl-s">of launch checklist done</div>
+    </div>
+  </div>
+
+  <!-- 5 pillars -->
+  <div class="stitle anim ad2">The 5 Core Pillars</div>
+  <div class="pscroll anim ad2">
+    <div class="pcard"><div class="pg" style="background:var(--acc)"></div><span class="pi">🧠</span><div class="pn">Mindset</div><div class="pd">Rewire limiting beliefs into growth</div></div>
+    <div class="pcard"><div class="pg" style="background:var(--blue)"></div><span class="pi">🎯</span><div class="pn">Goals</div><div class="pd">SMART goals aligned with your vision</div></div>
+    <div class="pcard"><div class="pg" style="background:var(--green)"></div><span class="pi">⚡</span><div class="pn">Habits</div><div class="pd">Atomic routines that compound daily</div></div>
+    <div class="pcard"><div class="pg" style="background:var(--pink)"></div><span class="pi">🌱</span><div class="pn">Wellness</div><div class="pd">Balance body, mind & emotions</div></div>
+    <div class="pcard"><div class="pg" style="background:var(--orange)"></div><span class="pi">🤝</span><div class="pn">Connect</div><div class="pd">Meaningful relationships & networks</div></div>
+  </div>
+
+  <!-- HOW TO CREATE -->
+  <div class="stitle anim ad3">How to Create Your Plan</div>
+
+  <div class="acc-block anim ad3" onclick="toggleAcc(this)">
+    <div class="acc-head"><div class="acc-num">1</div><div class="acc-tw"><div class="acc-title">Define Your Vision</div><div class="acc-tag">Foundation · 15 min</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Write a vivid 2026 vision statement. Imagine yourself on Dec 31, 2026 — what does your life look, feel, and sound like? Capture health, career, relationships, finances, and inner peace.</p><p>Keep it to 3–5 sentences in present tense as though it's already true.</p><div class="tipbox"><div class="tl">💡 Pro Tip</div><p>Use the "Future Self Letter" method — write a letter from your Dec 2026 self back to today's you.</p></div></div>
+  </div>
+  <div class="acc-block anim ad3" onclick="toggleAcc(this)">
+    <div class="acc-head"><div class="acc-num">2</div><div class="acc-tw"><div class="acc-title">Identify Growth Areas</div><div class="acc-tag">Assessment · 20 min</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Score yourself 1–10 across the five core pillars. Be brutally honest. The lowest-scoring areas are your highest-priority zones for 2026.</p><div class="tipbox"><div class="tl">💡 Pro Tip</div><p>Pick only 2–3 priority areas. Spreading focus across everything guarantees progress in nothing.</p></div></div>
+  </div>
+  <div class="acc-block anim ad4" onclick="toggleAcc(this)">
+    <div class="acc-head"><div class="acc-num">3</div><div class="acc-tw"><div class="acc-title">Set SMART Milestones</div><div class="acc-tag">Planning · 25 min</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Break your vision into quarterly milestones. Each must be <strong>Specific, Measurable, Achievable, Relevant, and Time-bound</strong>. Example: "By March 31, meditate 5x/week for 10 min."</p><div class="tipbox"><div class="tl">💡 Pro Tip</div><p>Use "backward planning" — start from your year-end goal and work backwards through quarters, months, weeks.</p></div></div>
+  </div>
+  <div class="acc-block anim ad4" onclick="toggleAcc(this)">
+    <div class="acc-head"><div class="acc-num">4</div><div class="acc-tw"><div class="acc-title">Design Daily Rituals</div><div class="acc-tag">Habits · 30 min</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Design a morning and evening ritual stack. Anchor new habits using "habit stacking": after I do X, I will do Y. Keep each ritual under 5 minutes initially.</p><div class="tipbox"><div class="tl">💡 Pro Tip</div><p>Protect the first 30 minutes of your morning — no phone, no news. It sets the emotional tone for everything.</p></div></div>
+  </div>
+  <div class="acc-block anim ad5" onclick="toggleAcc(this)">
+    <div class="acc-head"><div class="acc-num">5</div><div class="acc-tw"><div class="acc-title">Build Accountability</div><div class="acc-tag">Systems · 15 min</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Find an accountability partner or mastermind group. Schedule weekly 15-min check-ins. External accountability lifts success rates up to 65% vs 10% alone.</p><div class="tipbox"><div class="tl">💡 Pro Tip</div><p>Build a self-review every Sunday — 10 minutes on what worked, what didn't, and what to adjust.</p></div></div>
+  </div>
+
+  <!-- 2026 themes -->
+  <div class="stitle">2026 Coaching Themes</div>
+  <div class="tcard"><span class="ti">🔮</span><div><div class="tc-title">Intentional Clarity</div><div class="tc-desc">Cut noise. Protect focus and creative energy with systems built for depth.</div><div class="tags"><span class="tag">Focus</span><span class="tag">Minimalism</span><span class="tag">Deep Work</span></div></div></div>
+  <div class="tcard"><span class="ti">💪</span><div><div class="tc-title">Resilient Adaptability</div><div class="tc-desc">Embrace uncertainty as fuel. Pivot without losing your core identity.</div><div class="tags"><span class="tag">Resilience</span><span class="tag">Emotional IQ</span></div></div></div>
+  <div class="tcard"><span class="ti">🌍</span><div><div class="tc-title">Purpose-Driven Impact</div><div class="tc-desc">Align skills, passions, and values with causes that matter.</div><div class="tags"><span class="tag">Purpose</span><span class="tag">Legacy</span><span class="tag">Service</span></div></div></div>
+  <div class="tcard"><span class="ti">🧘</span><div><div class="tc-title">Holistic Wellness</div><div class="tc-desc">Integrate mental, physical, and emotional wellness into one unified design.</div><div class="tags"><span class="tag">Mind-Body</span><span class="tag">Balance</span></div></div></div>
+  <div class="tcard"><span class="ti">🚀</span><div><div class="tc-title">Compound Learning</div><div class="tc-desc">Read, reflect, apply, teach. Convert knowledge into compounding wisdom.</div><div class="tags"><span class="tag">Learning</span><span class="tag">Mastery</span></div></div></div>
+
+  <!-- quote -->
+  <div class="qblock">
+    <div class="qm">"</div>
+    <p>The future belongs to those who believe in the beauty of their dreams — and have the discipline to act on them daily.</p>
+    <div class="qa">— Eleanor Roosevelt</div>
+  </div>
+
+  <!-- 90 day table -->
+  <div class="stitle">90-Day Kickstart Plan</div>
+  <div class="cwrap">
+    <table class="atable">
+      <thead><tr><th>When</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td class="aw">Wk 1–2</td><td>Write vision. Score 5 pillars. Choose 2 priorities.</td></tr>
+        <tr><td class="aw">Wk 3–4</td><td>Set Q1 milestones. Design morning & evening rituals.</td></tr>
+        <tr><td class="aw">Wk 5–6</td><td>Find accountability partner. Start first atomic habit.</td></tr>
+        <tr><td class="aw">Wk 7–9</td><td>Run weekly self-review. Adjust habits. Deepen one skill.</td></tr>
+        <tr><td class="aw">Wk 10–12</td><td>Celebrate wins. Reflect on Q1. Plan Q2 with momentum.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- launch checklist -->
+  <div class="stitle">Launch Checklist</div>
+  <div class="cwrap" style="padding:11px 15px">
+    <ul class="clist" id="mainChecklist">
+      <li onclick="toggleCheck(this)"><div class="cbox"><span class="ck">✓</span></div><div class="ctxt">Written my 2026 vision statement</div></li>
+      <li onclick="toggleCheck(this)"><div class="cbox"><span class="ck">✓</span></div><div class="ctxt">Scored myself across all 5 core pillars</div></li>
+      <li onclick="toggleCheck(this)"><div class="cbox"><span class="ck">✓</span></div><div class="ctxt">Identified my top 2–3 priority growth areas</div></li>
+      <li onclick="toggleCheck(this)"><div class="cbox"><span class="ck">✓</span></div><div class="ctxt">Set SMART milestones for Q1 2026</div></li>
+      <li onclick="toggleCheck(this)"><div class="cbox"><span class="ck">✓</span></div><div class="ctxt">Designed my morning ritual (under 30 min)</div></li>
+      <li onclick="toggleCheck(this)"><div class="cbox"><span class="ck">✓</span></div><div class="ctxt">Chosen my first atomic habit to build</div></li>
+      <li onclick="toggleCheck(this)"><div class="cbox"><span class="ck">✓</span></div><div class="ctxt">Found an accountability partner or group</div></li>
+      <li onclick="toggleCheck(this)"><div class="cbox"><span class="ck">✓</span></div><div class="ctxt">Set up my weekly Sunday self-review</div></li>
+    </ul>
+  </div>
+
+  <div class="footer"><div class="fl"></div><p>2026 Personal Development Coaching Guide</p><p style="margin-top:3px;opacity:.6">Your growth is the greatest investment</p></div>
+</div><!-- /wrapper home -->
+</div><!-- /pg-home -->
+
+
+<!-- ════════════════════════════════════════════ -->
+<!-- PAGE: GUIDES                                  -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page" id="pg-guides">
+<div class="wrapper">
+
+  <div class="pg-title anim">📘 Guides</div>
+  <div class="pg-sub anim ad1">Deep-dive frameworks for every life area</div>
+
+  <!-- 1. Financial Planning -->
+  <div class="stitle anim ad1">💰 Financial Planning & Budgeting</div>
+  <div class="acc-block icon-acc anim ad2" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">📊</span><div class="acc-tw"><div class="acc-title">The 50/30/20 Reset</div><div class="acc-tag">Budgeting Foundation</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Allocate 50% of income to needs (rent, food, transport), 30% to wants (dining, entertainment), and 20% to savings & debt repayment. This simple split works for almost any income level.</p><p>Track every peso for the first 30 days using a free app or notebook. Awareness alone cuts spending by 15–20%.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>Automate your 20% savings transfer the moment you get paid. Pay yourself first — always.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc anim ad2" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🏦</span><div class="acc-tw"><div class="acc-title">Emergency Fund Blueprint</div><div class="acc-tag">Safety Net</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Build a fund covering 3–6 months of essential expenses. Start small — even ₱5,000/month compounds into a life-changing safety net in one year.</p><p>Keep it liquid and separate from daily spending accounts. A dedicated savings account you don't touch is key.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>Assign a "savings name" tied to your why — e.g., "Freedom Fund." Emotion drives action.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc anim ad3" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">📈</span><div class="acc-tw"><div class="acc-title">Investing for Beginners</div><div class="acc-tag">Wealth Growth</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Start with index funds or Philippine-based REITs. You don't need millions — even ₱1,000/month invested consistently grows significantly over 5–10 years thanks to compound interest.</p><p>Use platforms like GCash Invest, UnionBank, or similar apps to get started with zero or low minimum.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>Educate yourself for 30 min/week before investing a single peso. Knowledge prevents panic selling.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc anim ad3" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🧾</span><div class="acc-tw"><div class="acc-title">Debt Elimination Strategy</div><div class="acc-tag">Freedom Plan</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Use the "snowball method": list all debts smallest to largest. Pay minimums on all, then throw extra money at the smallest. Once it's gone, roll that payment into the next.</p><p>The psychological win of eliminating a debt keeps you motivated to continue.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>Negotiate interest rates with creditors. One phone call can save you thousands.</p></div></div>
+  </div>
+
+  <!-- 2. Career -->
+  <div class="stitle">💼 Career Advancement & Personal Branding</div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🎨</span><div class="acc-tw"><div class="acc-title">Build Your Personal Brand</div><div class="acc-tag">Identity & Visibility</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Your personal brand is the answer to: "What do people say about you when you're not in the room?" Define your niche — the intersection of what you're good at, enjoy, and the world needs.</p><p>Show up consistently on 1–2 platforms. LinkedIn, a blog, or even a personal portfolio site works.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>Consistency beats virality. One post per week for a year outperforms 10 posts in one week.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🤝</span><div class="acc-tw"><div class="acc-title">Strategic Networking</div><div class="acc-tag">Career Growth</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Don't network to get — network to give. Comment on others' work, share knowledge freely, attend events with curiosity. Build relationships months before you need them.</p><p>Aim for 2–3 meaningful new connections per month, not 200.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>Send a follow-up within 24 hours of meeting someone. Reference something specific you discussed.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">📝</span><div class="acc-tw"><div class="acc-title">Skills Gap Analysis</div><div class="acc-tag">Upskilling</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>List your top 3 career goals. For each, identify the 2–3 skills you're missing. Research free or affordable courses — Coursera, YouTube, or local workshops are goldmines.</p><p>Dedicate 1 hour/week to deliberate skill practice. Compound learning over months.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>Teach what you learn. Explanation is the deepest form of learning.</p></div></div>
+  </div>
+
+  <!-- 3. Relationships -->
+  <div class="stitle">💝 Relationship & Communication Skills</div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">👂</span><div class="acc-tw"><div class="acc-title">The Art of Deep Listening</div><div class="acc-tag">Connection</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Most people listen to respond, not to understand. Practice "reflective listening": after someone speaks, paraphrase what they said before sharing your own thoughts. This alone transforms relationships.</p><p>Put your phone away. Make eye contact. Let silences breathe.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>Ask "How does that make you feel?" more than "What happened?" Emotions matter more than events.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🗣️</span><div class="acc-tw"><div class="acc-title">Conflict Resolution Framework</div><div class="acc-tag">Harmony</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Use the I-Feel-Because method: "I feel [emotion] because [specific action], and I need [specific request]." This avoids blame and opens real dialogue.</p><p>Never resolve conflicts when either person is hungry, tired, or emotionally flooded. Wait 20 minutes minimum.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>Repair matters more than winning. A relationship you "won" an argument in but lost the connection to is not a win.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🌸</span><div class="acc-tw"><div class="acc-title">Setting Healthy Boundaries</div><div class="acc-tag">Self-Respect</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Boundaries aren't walls — they're bridges built with clarity. Identify your non-negotiables first (sleep, peace, personal time), then communicate them simply and kindly.</p><p>"I care about you, and I also need this for myself" is the most powerful boundary sentence.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>People who respect boundaries are the ones worth keeping close.</p></div></div>
+  </div>
+
+  <!-- 4. Stress -->
+  <div class="stitle">🧠 Stress Management & Mental Health</div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🌊</span><div class="acc-tw"><div class="acc-title">The Stress Reset Protocol</div><div class="acc-tag">Calm System</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>When stress hits, follow the 5-4-3-2-1 grounding technique: name 5 things you see, 4 you touch, 3 you hear, 2 you smell, 1 you taste. This pulls your brain out of anxiety spirals instantly.</p><p>Follow up with 5 deep breaths — inhale 4 seconds, hold 4, exhale 6. Activate your parasympathetic nervous system.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>Practice this when calm, so it works automatically when stressed. Train the response.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🛡️</span><div class="acc-tw"><div class="acc-title">Cognitive Reframing</div><div class="acc-tag">Mindset Shift</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>When you catch a negative thought, write it down. Then ask: "Is this 100% true? What evidence supports it? What would I tell a friend thinking this?" Rewrite it as a balanced, realistic thought.</p><p>This isn't toxic positivity — it's replacing distortions with clarity.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>Keep a "thought log" for one week. You'll be shocked how many thoughts are repeated myths, not facts.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">💤</span><div class="acc-tw"><div class="acc-title">Sleep as a Superpower</div><div class="acc-tag">Recovery</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Sleep is not a luxury — it's the foundation of every other performance metric. Aim for 7–9 hours. Create a wind-down routine 30 min before bed: dim lights, no screens, gentle stretching or reading.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>Track your sleep for 2 weeks. Correlate it with your energy, mood, and productivity. The data speaks louder than advice.</p></div></div>
+  </div>
+
+  <!-- 5. Time -->
+  <div class="stitle">⏰ Time Management & Productivity</div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🍅</span><div class="acc-tw"><div class="acc-title">Pomodoro & Time-Blocking</div><div class="acc-tag">Focus System</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Pomodoro: Work 25 min, break 5 min, repeat 4x, then take a 20 min break. For bigger tasks, use time-blocking: assign specific hours to specific activities the night before.</p><p>The key is treating your calendar like a budget — every hour has a purpose.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>Schedule your "no" time — blocks where nothing and no one gets in. Protect these fiercely.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">⚡</span><div class="acc-tw"><div class="acc-title">The 2-Minute Rule</div><div class="acc-tag">Quick Wins</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>If a task takes less than 2 minutes, do it immediately. Replying to that text, washing one dish, filing one document — these micro-completions prevent buildup and keep mental clutter low.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>Combine it with "task batching" — group all 2-min tasks by type and crush them in one 10-min burst.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🎯</span><div class="acc-tw"><div class="acc-title">The MIT Method</div><div class="acc-tag">Priority Design</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Every morning, identify your 3 Most Important Tasks (MITs). Do these first before checking email or social media. Everything else is secondary — if you hit your MITs, the day is a win regardless.</p><div class="tipbox"><div class="tl">💡 2026 Twist</div><p>One of your MITs should always serve your long-term vision, not just today's urgency.</p></div></div>
+  </div>
+
+  <div class="footer"><div class="fl"></div><p>Scroll up to explore more sections</p></div>
+</div>
+</div><!-- /pg-guides -->
+
+
+<!-- ════════════════════════════════════════════ -->
+<!-- PAGE: TUTORIALS                               -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page" id="pg-tutorials">
+<div class="wrapper">
+
+  <div class="pg-title anim">🎓 Tutorials</div>
+  <div class="pg-sub anim ad1">Step-by-step how-to's for real results</div>
+
+  <!-- 1. Journaling -->
+  <div class="stitle anim ad1">📓 How to Journal Effectively</div>
+  <div class="acc-block icon-acc anim ad2" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">✍️</span><div class="acc-tw"><div class="acc-title">Morning Pages Method</div><div class="acc-tag">Step 1 — Dump</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>First thing in the morning, write 3 pages of longhand, stream-of-consciousness. No editing, no filtering, no re-reading. Just let thoughts pour out. This clears mental clutter before your day begins.</p><p>If you don't know what to write, just write "I don't know what to write" until something comes.</p><div class="tipbox"><div class="tl">📌 Why It Works</div><p>Morning pages bypass your inner critic. They surface hidden worries, creative ideas, and clarity you didn't know you had.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc anim ad2" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🎯</span><div class="acc-tw"><div class="acc-title">Gratitude Journaling</div><div class="acc-tag">Step 2 — Ground</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Each evening, write 3 specific things you're grateful for. Not "family" — but "my sister sent me a funny video at lunch." Specificity activates gratitude on a deeper level.</p><p>After 21 days of this practice, studies show measurable increases in life satisfaction and reduced anxiety.</p><div class="tipbox"><div class="tl">📌 Why It Works</div><p>Gratitude rewires your brain's default mode network from threat-scanning to opportunity-seeking.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc anim ad3" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🪞</span><div class="acc-tw"><div class="acc-title">Shadow Work Prompts</div><div class="acc-tag">Step 3 — Grow</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Shadow work = exploring the parts of yourself you've hidden or rejected. Try these prompts: "What do I judge in others that I haven't faced in myself?" / "What am I afraid people will discover?" / "When did I first learn to suppress this feeling?"</p><p>Be gentle. This isn't punishment — it's integration.</p><div class="tipbox"><div class="tl">📌 Why It Works</div><p>What you resist persists. Shadow work turns unconscious patterns into conscious choices.</p></div></div>
+  </div>
+
+  <!-- 2. Vision Board -->
+  <div class="stitle">🖼️ How to Build a Vision Board</div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">1️⃣</span><div class="acc-tw"><div class="acc-title">Define Your Categories</div><div class="acc-tag">Clarity First</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Choose 4–6 life areas to represent: Career, Health, Relationships, Finance, Travel, Personal Growth. Write each as a header on your board. This gives your vision structure — not just a random collage of wishes.</p><div class="tipbox"><div class="tl">📌 Key</div><p>Each category should have 2–3 specific images or phrases, not dozens. Clarity beats volume.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">2️⃣</span><div class="acc-tw"><div class="acc-title">Choose Images with Emotion</div><div class="acc-tag">Feel It</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Don't just pick "nice looking" images. Pick ones that make your stomach flutter, your chest warm — something that triggers a genuine emotional response. Magazines, Pinterest, or Google Images all work.</p><p>Digital vision boards (Canva, Pinterest) work just as well as physical ones.</p><div class="tipbox"><div class="tl">📌 Key</div><p>Emotion is the activation key. A vision board without feeling is just decoration.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">3️⃣</span><div class="acc-tw"><div class="acc-title">Place It Where You'll See It Daily</div><div class="acc-tag">Activate</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Your vision board is useless in a drawer. Put it as your phone wallpaper, in your bathroom mirror, beside your bed. The goal is 2–3 daily glances minimum. Repetition makes the unconscious mind treat it as "normal" — and your behavior follows.</p><div class="tipbox"><div class="tl">📌 Key</div><p>Review it every morning for 60 seconds while breathing deeply. Visualization + emotion = activation.</p></div></div>
+  </div>
+
+  <!-- 3. Habit Tracking -->
+  <div class="stitle">📊 How to Track Habits & Progress</div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🔲</span><div class="acc-tw"><div class="acc-title">The Streak Method</div><div class="acc-tag">Don't Break the Chain</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Create a simple grid: habit names across the top, days of the week down the side. Each day you complete a habit, mark an X. Your job? Don't break the streak. This visual continuity becomes your strongest motivator.</p><p>Use the Habit Tracker in this app's Interactive tab to do this digitally!</p><div class="tipbox"><div class="tl">📌 Key</div><p>Track only 1–3 habits at a time. Tracking 10 habits leads to tracking anxiety.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">📉</span><div class="acc-tw"><div class="acc-title">Weekly & Monthly Reviews</div><div class="acc-tag">Reflection Loop</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Every Sunday: How many days did I complete each habit? What got in the way? What needs adjusting? Every month: Am I still aligned with my Q1 milestones? The review loop prevents drift and keeps you sharp.</p><div class="tipbox"><div class="tl">📌 Key</div><p>Missing a day isn't failure. Missing a review is. The review is where growth actually happens.</p></div></div>
+  </div>
+
+  <!-- 4. Mentor -->
+  <div class="stitle">🧓 How to Find & Work with a Mentor</div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🔍</span><div class="acc-tw"><div class="acc-title">Finding the Right Mentor</div><div class="acc-tag">Search Strategy</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Look for someone 5–10 years ahead of where you want to be — not the absolute top, but someone close enough to remember the climb. Check your network first: professors, managers, community leaders, LinkedIn connections.</p><p>The best mentors aren't always famous. They're accessible, honest, and genuinely invested in teaching.</p><div class="tipbox"><div class="tl">📌 Key</div><p>Approach with a specific ask, not "Can you mentor me?" Try "I admire how you did X. Can I ask 3 questions?"</p></div></div>
+  </div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">📋</span><div class="acc-tw"><div class="acc-title">Making the Most of Sessions</div><div class="acc-tag">Maximize Value</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Come to every session with 2–3 prepared questions. Take notes. After the session, send a thank-you within 24 hours and a quick update on what you're implementing. This shows respect and keeps the relationship alive.</p><div class="tipbox"><div class="tl">📌 Key</div><p>Be coachable. The mentees who grow fastest aren't the smartest — they're the most willing to act on advice.</p></div></div>
+  </div>
+
+  <!-- 5. Procrastination -->
+  <div class="stitle">🚫 How to Overcome Procrastination</div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🧠</span><div class="acc-tw"><div class="acc-title">Understand the Why</div><div class="acc-tag">Root Cause</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Procrastination isn't laziness — it's emotional regulation. You're avoiding the task because it triggers fear (of failure, judgment, perfectionism) or boredom. Identify which one it is. The solution is completely different depending on the cause.</p><div class="tipbox"><div class="tl">📌 Key</div><p>Fear of failure? Start with a "rough draft" — give yourself permission to be terrible. Boredom? Pair it with music or a reward.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">⏱️</span><div class="acc-tw"><div class="acc-title">The 5-Minute Start Rule</div><div class="acc-tag">Action Trigger</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Tell yourself: "I'll work on this for just 5 minutes." That's it. No pressure to continue. But here's the secret — 80% of the time, once you start, you won't stop. Starting is the hardest part. Everything after that is momentum.</p><div class="tipbox"><div class="tl">📌 Key</div><p>The gap between "not started" and "started" is the entire battle. Shrink it to 5 minutes.</p></div></div>
+  </div>
+  <div class="acc-block icon-acc" onclick="toggleAcc(this)">
+    <div class="acc-head"><span class="ia-icon">🏆</span><div class="acc-tw"><div class="acc-title">Reward Architecture</div><div class="acc-tag">Motivation Design</div></div><div class="acc-chev">▼</div></div>
+    <div class="acc-body"><p>Build a reward system: small rewards for daily tasks (favorite coffee), medium for weekly wins (a movie night), large for monthly milestones (a treat or experience). Dopamine drives behavior — engineer your environment so that completing tasks delivers it.</p><div class="tipbox"><div class="tl">📌 Key</div><p>The reward must come immediately after the task. Delayed rewards lose their motivational power.</p></div></div>
+  </div>
+
+  <div class="footer"><div class="fl"></div><p>Step-by-step learning, one tutorial at a time</p></div>
+</div>
+</div><!-- /pg-tutorials -->
+
+
+<!-- ════════════════════════════════════════════ -->
+<!-- PAGE: TIPS                                    -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page" id="pg-tips">
+<div class="wrapper">
+
+  <div class="pg-title anim">💎 Tips & Quick Wins</div>
+  <div class="pg-sub anim ad1">Tap any card to expand and read</div>
+
+  <div class="stitle anim ad1">Daily & Weekly Practices</div>
+  <div class="tips-grid anim ad2">
+
+    <div class="tip-card" onclick="toggleTip(this)">
+      <span class="tp-icon">🌅</span>
+      <div class="tp-name">Daily Affirmations</div>
+      <div class="tp-desc">Make them stick</div>
+      <div class="tip-expand">
+        <p>Affirmations only work when paired with emotion and action. Say them in front of a mirror each morning. Choose 2–3 max. Make them specific to your real struggles, not generic.</p>
+        <p>Example: "I am capable of handling what comes today" beats "I am perfect."</p>
+        <p><strong style="color:var(--acc)">Hack:</strong> Write your top affirmation on a sticky note on your bathroom mirror. Say it every time you brush your teeth.</p>
+      </div>
+    </div>
+
+    <div class="tip-card" onclick="toggleTip(this)">
+      <span class="tp-icon">🧘</span>
+      <div class="tp-name">30-Second Mindfulness</div>
+      <div class="tp-desc">Anywhere, anytime</div>
+      <div class="tip-expand">
+        <p>Close your eyes. Take 3 slow breaths. Notice 3 things you feel physically (feet on ground, air on skin, heartbeat). Open eyes.</p>
+        <p>Do this before meetings, before meals, before bed. It resets your nervous system in under a minute.</p>
+        <p><strong style="color:var(--acc)">Hack:</strong> Set a random alarm 3x/day as your "pause" reminder.</p>
+      </div>
+    </div>
+
+    <div class="tip-card" onclick="toggleTip(this)">
+      <span class="tp-icon">📅</span>
+      <div class="tp-name">Sunday Reset</div>
+      <div class="tp-desc">Weekly planning ritual</div>
+      <div class="tip-expand">
+        <p>Every Sunday evening, spend 15 min on: (1) What went well this week? (2) What drained me? (3) What are my 3 MITs for Monday? (4) One thing I want to improve this coming week.</p>
+        <p>This simple ritual prevents Monday morning chaos and keeps you aligned with your bigger goals.</p>
+        <p><strong style="color:var(--acc)">Hack:</strong> Do it with tea or coffee. Make it a treat, not a chore.</p>
+      </div>
+    </div>
+
+    <div class="tip-card" onclick="toggleTip(this)">
+      <span class="tp-icon">⚡</span>
+      <div class="tp-name">Energy Management</div>
+      <div class="tp-desc">Work with your rhythms</div>
+      <div class="tip-expand">
+        <p>You have peak energy windows (usually 2–3 hours in the morning for most people). Schedule your hardest, most creative work there. Use low-energy periods for emails and admin.</p>
+        <p>Energy drains: saying yes to everything, skipping meals, doom-scrolling, unresolved conflicts.</p>
+        <p><strong style="color:var(--acc)">Hack:</strong> Track your energy at 9am, 12pm, 3pm, 7pm for one week. Your data will reveal your rhythm.</p>
+      </div>
+    </div>
+
+    <div class="tip-card" onclick="toggleTip(this)">
+      <span class="tp-icon">📵</span>
+      <div class="tp-name">Digital Detox</div>
+      <div class="tp-desc">Reclaim your focus</div>
+      <div class="tip-expand">
+        <p>You don't need a full week away from your phone. Start with: no phone for the first 30 min of the day, no phone at meals, no phone 1 hour before bed.</p>
+        <p>These 3 rules alone reduce screen time by 2+ hours daily for most people.</p>
+        <p><strong style="color:var(--acc)">Hack:</strong> Use grayscale mode on your phone — it kills the dopamine hit from colorful apps.</p>
+      </div>
+    </div>
+
+    <div class="tip-card" onclick="toggleTip(this)">
+      <span class="tp-icon">🎯</span>
+      <div class="tp-name">The 1% Rule</div>
+      <div class="tp-desc">Compound growth daily</div>
+      <div class="tip-expand">
+        <p>Don't try to change everything. Improve 1% each day. In one year, 1% daily improvement compounds to 37x your starting point. Apply this to skills, habits, relationships — anything.</p>
+        <p>The trick: 1% feels so small it's impossible to fail at. But the results are extraordinary.</p>
+        <p><strong style="color:var(--acc)">Hack:</strong> Ask yourself each night: "What's one tiny thing I did better today?" If you can name it, you grew.</p>
+      </div>
+    </div>
+
+    <div class="tip-card" onclick="toggleTip(this)">
+      <span class="tp-icon">💧</span>
+      <div class="tp-name">Hydration & Focus</div>
+      <div class="tp-desc">The easiest hack</div>
+      <div class="tip-expand">
+        <p>Dehydration causes 15–20% dips in cognitive performance — you feel it as "brain fog." Keep a water bottle visible at all times. Aim for 8+ glasses/day.</p>
+        <p>Start your morning with a full glass of water before coffee. Rehydrate overnight first.</p>
+        <p><strong style="color:var(--acc)">Hack:</strong> Link it to your habit stack — "After I wake up, I drink water."</p>
+      </div>
+    </div>
+
+    <div class="tip-card" onclick="toggleTip(this)">
+      <span class="tp-icon">🌙</span>
+      <div class="tp-name">Wind-Down Ritual</div>
+      <div class="tp-desc">Sleep better tonight</div>
+      <div class="tip-expand">
+        <p>30 minutes before bed: dim all lights, put phone in another room or on do-not-disturb, do gentle stretching or read fiction, drink herbal tea.</p>
+        <p>This routine signals your brain that the day is truly over. Quality sleep follows.</p>
+        <p><strong style="color:var(--acc)">Hack:</strong> Write 3 things tomorrow holds. "Brain dumping" before sleep kills midnight anxiety.</p>
+      </div>
+    </div>
+
+  </div><!-- /tips-grid -->
+
+  <div class="footer"><div class="fl"></div><p>Small wins stack into transformation</p></div>
+</div>
+</div><!-- /pg-tips -->
+
+
+<!-- ════════════════════════════════════════════ -->
+<!-- PAGE: INTERACTIVE                             -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page" id="pg-interactive">
+<div class="wrapper">
+
+  <div class="pg-title anim">🎮 Interactive</div>
+  <div class="pg-sub anim ad1">Tools that work with you</div>
+
+  <!-- ── SELF-ASSESSMENT QUIZ ── -->
+  <div class="stitle anim ad1">🔍 Self-Assessment Quiz</div>
+  <div class="quiz-wrap anim ad2" id="quizWrap">
+    <!-- questions injected by JS -->
+  </div>
+  <div class="quiz-result" id="quizResult">
+    <span class="qr-icon" id="qrIcon">🌟</span>
+    <div class="qr-title" id="qrTitle">Your Focus Profile</div>
+    <div class="qr-desc" id="qrDesc"></div>
+    <div class="qr-areas" id="qrAreas"></div>
+  </div>
+  <button class="quiz-btn" id="quizSubmitBtn" onclick="submitQuiz()" style="margin-top:8px">Submit & See Results</button>
+  <button class="quiz-btn" id="quizResetBtn" onclick="resetQuiz()" style="margin-top:8px;background:transparent;border:1px solid var(--acc);color:var(--acc);display:none">Retake Quiz</button>
+
+  <!-- ── HABIT STREAK TRACKER ── -->
+  <div class="stitle" style="margin-top:26px">🔥 Habit Streak Tracker</div>
+  <div class="cwrap">
+    <div class="ht-add-row">
+      <input class="ht-input" type="text" id="htInput" placeholder="e.g. Meditate 10 min" onkeydown="if(event.key==='Enter')addHabit()"/>
+      <button class="ht-add-btn" onclick="addHabit()">+ Add</button>
+    </div>
+    <div id="htList">
+      <!-- default habits injected by JS -->
+    </div>
+  </div>
+
+  <!-- ── MOOD / ENERGY LOG ── -->
+  <div class="stitle">😊 Mood & Energy Log</div>
+  <div class="cwrap">
+    <div class="ml-row">
+      <div class="ml-label">Today</div>
+      <div class="ml-day-sel" id="mlDaySel">
+        <!-- days injected by JS -->
+      </div>
+    </div>
+    <div class="mood-picker" id="moodPicker">
+      <div class="mood-btn" onclick="selectMood(this,'😫','Exhausted')"><span class="mb-e">😫</span><span class="mb-l">Exhausted</span></div>
+      <div class="mood-btn" onclick="selectMood(this,'😐','Okay')"><span class="mb-e">😐</span><span class="mb-l">Okay</span></div>
+      <div class="mood-btn" onclick="selectMood(this,'🙂','Good')"><span class="mb-e">🙂</span><span class="mb-l">Good</span></div>
+      <div class="mood-btn" onclick="selectMood(this,'😄','Great')"><span class="mb-e">😄</span><span class="mb-l">Great</span></div>
+      <div class="mood-btn" onclick="selectMood(this,'🔥','On Fire')"><span class="mb-e">🔥</span><span class="mb-l">On Fire</span></div>
+    </div>
+    <textarea class="ml-note-input" id="mlNote" placeholder="How's your energy? What happened today?"></textarea>
+    <button class="ml-log-btn" onclick="logMood()">Log Entry</button>
+    <div class="ml-entries" id="mlEntries">
+      <!-- entries rendered by JS -->
+    </div>
+  </div>
+
+  <div class="footer"><div class="fl"></div><p>Track. Reflect. Evolve.</p></div>
+</div>
+</div><!-- /pg-interactive -->
+
+
+<!-- ════════════════════════════════════════════ -->
+<!-- BOTTOM NAV                                    -->
+<!-- ════════════════════════════════════════════ -->
+<nav class="bnav">
+  <button class="bnav-btn active" onclick="goPage('home')"><span class="nb-icon">🏠</span>Home</button>
+  <button class="bnav-btn" onclick="goPage('guides')"><span class="nb-icon">📘</span>Guides</button>
+  <button class="bnav-btn" onclick="goPage('tutorials')"><span class="nb-icon">🎓</span>Tutorial</button>
+  <button class="bnav-btn" onclick="goPage('tips')"><span class="nb-icon">💎</span>Tips</button>
+  <button class="bnav-btn" onclick="goPage('interactive')"><span class="nb-icon">🎮</span>Tools</button>
+</nav>
+
+
+<!-- ════════════════════════════════════════════ -->
+<!-- JAVASCRIPT                                   -->
+<!-- ════════════════════════════════════════════ -->
+<script>
+// ── IN-MEMORY STATE ──
+var appState = {
+  habitTrackers: [
+    { id: 1, name: 'Meditate 10 min', days: [false,false,false,false,false,false,false] },
+    { id: 2, name: 'Read 20 pages', days: [false,false,false,false,false,false,false] },
+    { id: 3, name: 'Exercise 30 min', days: [false,false,false,false,false,false,false] }
+  ],
+  nextHabitId: 4,
+  moodLog: [],
+  quizAnswers: {},
+  selectedMood: null,
+  selectedDay: 0
+};
+
+// ── NAVIGATION ──
+function goPage(name) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.bnav-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('pg-'+name).classList.add('active');
+  var btns = document.querySelectorAll('.bnav-btn');
+  var map = {home:0,guides:1,tutorials:2,tips:3,interactive:4};
+  btns[map[name]].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='interactive') renderHabits();
+}
+
+// ── ACCORDION ──
+function toggleAcc(block) {
+  var wasOpen = block.classList.contains('open');
+  // close siblings in same parent
+  var parent = block.parentElement;
+  parent.querySelectorAll('.acc-block').forEach(function(b){ b.classList.remove('open'); });
+  if(!wasOpen) block.classList.add('open');
+}
+
+// ── HOME CHECKLIST + RING ──
+function toggleCheck(li) {
+  li.classList.toggle('done');
+  updateRing();
+}
+function updateRing() {
+  var items = document.querySelectorAll('#mainChecklist li');
+  var done = document.querySelectorAll('#mainChecklist li.done').length;
+  var pct = Math.round((done/items.length)*100);
+  var circ = 2*Math.PI*26;
+  var ring = document.getElementById('ringFill');
+  ring.style.strokeDasharray = circ;
+  ring.style.strokeDashoffset = circ - (pct/100)*circ;
+  document.getElementById('ringPct').textContent = pct+'%';
+}
+(function(){ var c=2*Math.PI*26; var r=document.getElementById('ringFill'); r.style.strokeDasharray=c; r.style.strokeDashoffset=c; })();
+
+// ── TIPS EXPAND ──
+function toggleTip(card) {
+  var wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.tip-card').forEach(function(c){ c.classList.remove('open'); });
+  if(!wasOpen) card.classList.add('open');
+}
+
+// ── QUIZ DATA ──
+var quizData = [
+  { q: "How would you rate your current mindset toward challenges?", opts: ["I avoid them when possible","I face them but feel anxious","I see them as learning opportunities","I actively seek growth challenges"], area: "Mindset" },
+  { q: "How clear are your goals for 2026?", opts: ["I have no specific goals","I have vague ideas","I have a few clear goals","I have detailed, written SMART goals"], area: "Goals" },
+  { q: "How consistent are your daily habits?", opts: ["I have no routine","I try but it's inconsistent","I follow a routine most days","I have a locked-in daily system"], area: "Habits" },
+  { q: "How would you describe your overall wellness?", opts: ["I'm often stressed and tired","I manage but it's not great","I take care of myself regularly","My health & wellness is a priority system"], area: "Wellness" },
+  { q: "How would you describe your key relationships?", opts: ["I feel isolated","I have some connections but they're surface","I have a few deep, meaningful bonds","I have a rich network of supportive people"], area: "Connections" },
+  { q: "How do you handle your finances?", opts: ["I don't track spending at all","I have a vague idea of where money goes","I budget but don't always follow through","I have a clear budget, savings plan, and investments"], area: "Finance" },
+  { q: "How often do you invest in learning new skills?", opts: ["Rarely or never","Once in a while when I have time","Weekly — I have a learning routine","Daily — learning is core to my identity"], area: "Learning" },
+  { q: "How well do you manage your time and focus?", opts: ["I'm constantly overwhelmed","I get things done but it's chaotic","I have systems that mostly work","I time-block and protect my focus fiercely"], area: "Productivity" }
+];
+
+function buildQuiz() {
+  var wrap = document.getElementById('quizWrap');
+  var html = '';
+  quizData.forEach(function(q, i) {
+    html += '<div class="quiz-q"><div class="qq-num">Question '+(i+1)+' of '+quizData.length+'</div><div class="qq-txt">'+q.q+'</div><div class="quiz-opts">';
+    q.opts.forEach(function(o, oi) {
+      html += '<div class="quiz-opt" onclick="pickOpt(this,'+i+','+oi+')">' + o + '</div>';
+    });
+    html += '</div></div>';
+  });
+  wrap.innerHTML = html;
+}
+buildQuiz();
+
+function pickOpt(el, qIdx, oIdx) {
+  var opts = el.parentElement.querySelectorAll('.quiz-opt');
+  opts.forEach(function(o){ o.classList.remove('sel'); });
+  el.classList.add('sel');
+  appState.quizAnswers[qIdx] = oIdx;
+}
+
+function submitQuiz() {
+  if(Object.keys(appState.quizAnswers).length < quizData.length) {
+    alert('Please answer all questions first!');
+    return;
+  }
+  // calculate scores per area (0–3 mapped to 1–10)
+  var scores = {};
+  quizData.forEach(function(q, i) {
+    var raw = appState.quizAnswers[i]; // 0-3
+    scores[q.area] = Math.round(((raw/3)*9)+1);
+  });
+  // find lowest 2
+  var sorted = Object.keys(scores).sort(function(a,b){ return scores[a]-scores[b]; });
+  var top2 = sorted.slice(0,2);
+  // icons
+  var iconMap = {Mindset:'🧠',Goals:'🎯',Habits:'⚡',Wellness:'🌱',Connections:'🤝',Finance:'💰',Learning:'📚',Productivity:'⏰'};
+  // result
+  var avgScore = Object.values(scores).reduce(function(a,b){return a+b;},0)/Object.keys(scores).length;
+  var resultIcon = avgScore < 4 ? '🌱' : avgScore < 7 ? '🌿' : '🌳';
+  var resultTitle = avgScore < 4 ? 'Beginning Explorer' : avgScore < 7 ? 'Growing Seeker' : 'Established Leader';
+  var resultDesc = 'Your average life score is <strong style="color:var(--acc)">'+Math.round(avgScore)+'/10</strong>. Your top 2 focus areas for 2026 are highlighted below. Pour your energy here first — progress in these areas will ripple into everything else.';
+
+  document.getElementById('qrIcon').textContent = resultIcon;
+  document.getElementById('qrTitle').textContent = resultTitle;
+  document.getElementById('qrDesc').innerHTML = resultDesc;
+
+  var areasHtml = '';
+  sorted.forEach(function(area) {
+    var pct = (scores[area]/10)*100;
+    var highlight = top2.indexOf(area) > -1 ? 'border-left:3px solid var(--acc);padding-left:7px;' : '';
+    areasHtml += '<div class="qr-area" style="'+highlight+'">'+
+      '<span style="font-size:16px">'+iconMap[area]+'</span>'+
+      '<span class="qr-a-name">'+area+'</span>'+
+      '<div class="qr-bar-wrap"><div class="qr-bar" style="width:'+pct+'%"></div></div>'+
+      '<span class="qr-score">'+scores[area]+'</span></div>';
+  });
+  document.getElementById('qrAreas').innerHTML = areasHtml;
+
+  document.getElementById('quizResult').classList.add('show');
+  document.getElementById('quizSubmitBtn').style.display = 'none';
+  document.getElementById('quizResetBtn').style.display = 'block';
+}
+
+function resetQuiz() {
+  appState.quizAnswers = {};
+  document.getElementById('quizResult').classList.remove('show');
+  document.getElementById('quizSubmitBtn').style.display = 'block';
+  document.getElementById('quizResetBtn').style.display = 'none';
+  buildQuiz();
+}
+
+// ── HABIT TRACKER ──
+var dayNames = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+function renderHabits() {
+  var list = document.getElementById('htList');
+  var html = '';
+  appState.habitTrackers.forEach(function(h) {
+    var streak = calcStreak(h.days);
+    html += '<div class="ht-habit"><div class="ht-h-top"><span class="ht-h-name">'+h.name+'</span><button class="ht-h-del" onclick="deleteHabit('+h.id+')">✕</button></div><div class="ht-days">';
+    h.days.forEach(function(d, di) {
+      html += '<div class="ht-day'+(d?' done':'')+'" onclick="toggleHabitDay('+h.id+','+di+')">'+dayNames[di]+'</div>';
+    });
+    html += '</div><div class="ht-streak">🔥 Current streak: <span>'+streak+' day'+(streak!==1?'s':'')+' this week</span></div></div>';
+  });
+  list.innerHTML = html;
+}
+
+function calcStreak(days) {
+  var count = 0;
+  for(var i=days.length-1; i>=0; i--) {
+    if(days[i]) count++; else break;
+  }
+  return count;
+}
+
+function addHabit() {
+  var input = document.getElementById('htInput');
+  var name = input.value.trim();
+  if(!name) return;
+  appState.habitTrackers.push({ id: appState.nextHabitId++, name: name, days: [false,false,false,false,false,false,false] });
+  input.value = '';
+  renderHabits();
+}
+
+function deleteHabit(id) {
+  appState.habitTrackers = appState.habitTrackers.filter(function(h){ return h.id !== id; });
+  renderHabits();
+}
+
+function toggleHabitDay(id, dayIdx) {
+  var habit = appState.habitTrackers.find(function(h){ return h.id === id; });
+  if(habit) { habit.days[dayIdx] = !habit.days[dayIdx]; renderHabits(); }
+}
+
+// ── MOOD LOG ──
+function buildMoodDays() {
+  var sel = document.getElementById('mlDaySel');
+  var html = '';
+  dayNames.forEach(function(d, i) {
+    html += '<div class="ml-ds'+(appState.selectedDay===i?' active':'')+'" onclick="selectMoodDay('+i+')">'+d+'</div>';
+  });
+  sel.innerHTML = html;
+}
+buildMoodDays();
+
+function selectMoodDay(idx) {
+  appState.selectedDay = idx;
+  buildMoodDays();
+}
+
+function selectMood(el, emoji, label) {
+  document.querySelectorAll('.mood-btn').forEach(function(b){ b.classList.remove('sel'); });
+  el.classList.add('sel');
+  appState.selectedMood = { emoji: emoji, label: label };
+}
+
+function logMood() {
+  if(!appState.selectedMood) { alert('Pick a mood first!'); return; }
+  var note = document.getElementById('mlNote').value.trim();
+  appState.moodLog.push({
+    day: dayNames[appState.selectedDay],
+    emoji: appState.selectedMood.emoji,
+    label: appState.selectedMood.label,
+    note: note || 'No note'
+  });
+  document.getElementById('mlNote').value = '';
+  appState.selectedMood = null;
+  document.querySelectorAll('.mood-btn').forEach(function(b){ b.classList.remove('sel'); });
+  renderMoodEntries();
+}
+
+function renderMoodEntries() {
+  var entries = document.getElementById('mlEntries');
+  if(appState.moodLog.length === 0) { entries.innerHTML = '<div style="font-size:11px;color:var(--txtD);text-align:center;padding:12px 0">No entries yet — log your first mood above</div>'; return; }
+  var html = '<div style="font-size:10px;font-weight:600;letter-spacing:1.2px;color:var(--acc);margin-bottom:6px;text-transform:uppercase">Recent Entries</div>';
+  var reversed = appState.moodLog.slice().reverse();
+  reversed.forEach(function(e) {
+    html += '<div class="ml-entry"><span class="ml-e-emoji">'+e.emoji+'</span><div class="ml-e-info"><div class="ml-e-day">'+e.day+' — '+e.label+'</div><div class="ml-e-note">'+e.note+'</div></div></div>';
+  });
+  entries.innerHTML = html;
+}
+renderMoodEntries();
+
+</script>
+</body>
+</html>
